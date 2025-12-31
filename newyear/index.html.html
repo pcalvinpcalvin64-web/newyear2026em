@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>For My Dearest</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Playfair+Display:ital,wght@0,400;1,500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: linear-gradient(135deg, #fbc2eb 0%, #a6c1ee 100%);
+            --accent: #8e44ad;
+        }
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        body, html { 
+            margin: 0; padding: 0; height: 100%; width: 100%; 
+            overflow: hidden; background: var(--bg); 
+            font-family: 'Playfair Display', serif; 
+        }
+        #heart-container { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+        .heart { position: absolute; color: rgba(255, 255, 255, 0.7); animation: float 5s linear infinite; }
+        @keyframes float {
+            0% { transform: translateY(110vh) rotate(0deg); opacity: 0; }
+            20% { opacity: 1; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+        .container { 
+            position: relative; z-index: 10; display: flex; 
+            align-items: center; justify-content: center; 
+            height: 100%; width: 100%; padding: 20px;
+        }
+        .slide { 
+            display: none; width: 100%; max-width: 400px; padding: 30px; 
+            background: rgba(255, 255, 255, 0.3); backdrop-filter: blur(15px); 
+            -webkit-backdrop-filter: blur(15px); border-radius: 35px; 
+            border: 1px solid rgba(255, 255, 255, 0.4); text-align: center; 
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+        }
+        .active { display: block; animation: fadeIn 0.6s ease; }
+        @keyframes fadeIn { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+        h1 { font-family: 'Dancing Script', cursive; font-size: 2.2rem; color: var(--accent); margin: 0 0 10px 0; }
+        p { font-size: 1.1rem; line-height: 1.5; color: #333; margin: 15px 0 0 0; }
+        .photo-slot { 
+            width: 100%; height: 250px; border-radius: 20px; 
+            overflow: hidden; border: 4px solid white; background: #eee;
+        }
+        .photo-slot img { width: 100%; height: 100%; object-fit: cover; }
+        #music-btn { 
+            background: #fff; border: none; padding: 10px 20px; 
+            border-radius: 20px; color: var(--accent); font-weight: bold; 
+            margin-bottom: 15px; cursor: pointer; font-family: inherit;
+        }
+        .hint { 
+            position: fixed; bottom: 20px; width: 100%; text-align: center; 
+            color: white; font-size: 0.8rem; letter-spacing: 2px; z-index: 100;
+        }
+    </style>
+</head>
+<body onclick="nextSlide()">
+
+    <audio id="myAudio" loop><source src="music.mp3" type="audio/mpeg"></audio>
+    <div id="heart-container"></div>
+
+    <div class="container">
+        <div class="slide active">
+            <button id="music-btn" onclick="toggleMusic(event)">🎵 Play Our Song</button>
+            <h1>Dear...</h1>
+            <div class="photo-slot"><img src="photo1.jpg" alt="Memory"></div>
+            <p>2025 was a beautiful journey because of you. You were the highlight of every single day.</p>
+        </div>
+        <div class="slide">
+            <h1>Your Kindness</h1>
+            <p>Dear, the kindness you show the world is so inspiring. Thank you for being the gentlest soul in my life.</p>
+        </div>
+        <div class="slide">
+            <h1>So Beautiful</h1>
+            <div class="photo-slot"><img src="photo2.jpg" alt="Beautiful"></div>
+            <p>To my dear, you are breathtaking. Every time you smile, my whole world brightens up.</p>
+        </div>
+        <div class="slide">
+            <h1>Your Courage</h1>
+            <p>Watching your strength throughout 2025 has made me so proud. You are capable of anything, dear.</p>
+        </div>
+        <div class="slide">
+            <h1>Truly Precious</h1>
+            <div class="photo-slot"><img src="photo3.jpg" alt="Precious"></div>
+            <p>You are more precious than words can describe. Thank you for trusting me with your heart.</p>
+        </div>
+        <div class="slide">
+            <h1>Endless Gratitude</h1>
+            <p>Thank you for everything, dear. For the love, the growth, and the laughter. You've made me the luckiest person.</p>
+        </div>
+        <div class="slide">
+            <h1>Happy New Year!</h1>
+            <div class="photo-slot"><img src="photo4.jpg" alt="2026"></div>
+            <p>2026 is our new beginning. I can’t wait to love you even more. Happy New Year, my love! ✨</p>
+        </div>
+    </div>
+    <div class="hint">TAP TO CONTINUE</div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const audio = document.getElementById("myAudio");
+
+        function toggleMusic(e) {
+            e.stopPropagation();
+            if (audio.paused) { audio.play(); document.getElementById("music-btn").innerText = "⏸ Pause Music"; }
+            else { audio.pause(); document.getElementById("music-btn").innerText = "🎵 Play Music"; }
+        }
+
+        function nextSlide() {
+            slides[currentSlide].classList.remove('active');
+            currentSlide = (currentSlide + 1) % slides.length;
+            slides[currentSlide].classList.add('active');
+        }
+
+        function createHeart() {
+            const container = document.getElementById('heart-container');
+            if(!container) return;
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (Math.random() * 2 + 3) + 's';
+            container.appendChild(heart);
+            setTimeout(() => heart.remove(), 5000);
+        }
+        setInterval(createHeart, 400);
+    </script>
+</body>
+</html>
